@@ -29,25 +29,25 @@ def upload_to_gcs(file: UploadFile):
 # --- Crear publicación ---
 @router.post("/", status_code=status.HTTP_201_CREATED)
 async def crear_publicacion(
-    titulo: str = Form(...),
-    descripcion_corta: str = Form(...),
-    descripcion: str = Form(...),
-    detalle: str = Form(...),
-    url: str = Form(None),
-    year_vehiculo: int = Form(...),
-    id_categoria_vehiculo: int = Form(...),
-    id_marca_vehiculo: int = Form(...),
-    files: List[UploadFile] = File(...),
+    titulo: Optional[str] = Form(None),
+    descripcion_corta: Optional[str] = Form(None),
+    descripcion: Optional[str] = Form(None),
+    detalle: Optional[str] = Form(None),
+    url: Optional[str] = Form(None),
+    year_vehiculo: Optional[int] = Form(None),
+    id_categoria_vehiculo: Optional[int] = Form(None),
+    id_marca_vehiculo: Optional[int] = Form(None),
+    files: List[UploadFile] = File(default=[]),
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_user)
 ):
     try:
         nueva = Publicacion(
             id_usuario=current_user["id"],
-            titulo=titulo,
-            descripcion_corta=descripcion_corta,
-            descripcion=descripcion,
-            detalle=detalle,
+            titulo=titulo or "",
+            descripcion_corta=descripcion_corta or "",
+            descripcion=descripcion or "",
+            detalle=detalle or "",
             url=url,
             year_vehiculo=year_vehiculo,
             id_categoria_vehiculo=id_categoria_vehiculo,
